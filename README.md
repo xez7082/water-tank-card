@@ -1,8 +1,10 @@
-# 💧 Water Tank Monitor Card
+# 💧 Nexus Cuve
 
 [![Discord](https://img.shields.io/discord/1586764429154975865?color=7289da&logo=discord&logoColor=white)](https://discord.gg/KV7V337FuM)
 
 > 💬 **Une question, une idée, un bug ?** Rejoignez le Discord Nexus : https://discord.gg/KV7V337FuM
+
+*Anciennement « Water Tank Monitor Card ».*
 
 Une carte Home Assistant (Lovelace) moderne, animée et hautement personnalisable pour suivre en temps réel le niveau, le volume et les statistiques de votre cuve de récupération d'eau de pluie ou de votre réservoir.
 
