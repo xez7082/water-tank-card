@@ -1,4 +1,4 @@
-import { LitElement, html, css } from "https://unpkg.com/lit@3/index.js?module";
+import { LitElement, html, css } from "lit";
 
 export class WaterTankEditor extends LitElement {
   // Indique à Home Assistant quelles sont les propriétés réactives
@@ -198,4 +198,4 @@ export class WaterTankEditor extends LitElement {
 }
 
 // Enregistrement de l'élément personnalisé auprès du navigateur
-customElements.define("water-tank-editor", WaterTankEditor);
+if (!customElements.get("water-tank-editor")) customElements.define("water-tank-editor", WaterTankEditor);

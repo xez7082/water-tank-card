@@ -1,4 +1,4 @@
-import { html } from "https://unpkg.com/lit@3/index.js?module";
+import { html } from "lit";
 
 export const StatsMixin = (SuperClass) =>
   class extends SuperClass {

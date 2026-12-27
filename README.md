@@ -42,14 +42,14 @@ Une carte Home Assistant (Lovelace) moderne, animée et hautement personnalisabl
 2. Cliquez sur les **3 petits points** en haut à droite, puis sélectionnez **Dépôts personnalisés** (*Custom repositories*).
 3. Collez l'URL de votre dépôt GitHub : `https://github.com/xez7082/water-tank-card`
 4. Sélectionnez la catégorie **Interface (Lovelace)** puis cliquez sur **Ajouter**.
-5. Cherchez **Water Tank Monitor Card**, cliquez dessus puis faites **Télécharger**.
+5. Cherchez **Nexus Cuve**, cliquez dessus puis faites **Télécharger**.
 6. Redémarrez Home Assistant ou videz le cache de votre navigateur.
 
 ### Méthode 2 : Installation Manuelle
 
-1. Téléchargez l'ensemble des fichiers source du dépôt.
+1. Téléchargez le fichier `dist/water-tank-card.js` du dépôt.
 2. Créez un dossier nommé `water-tank-card` dans votre répertoire `www` de Home Assistant : `/config/www/water-tank-card/`.
-3. Placez-y tous les fichiers téléchargés (`water-tank-card.js`, `styles.js`, `tank.js`, `stats.js`, `water-tank-editor.js`).
+3. Placez-y ce fichier : il contient toute la carte.
 4. Ajoutez la ressource dans votre tableau de bord Lovelace (*Paramètres* -> *Tableaux de bord* -> *3 points en haut à droite* -> *Ressources*) :
     * **URL :** `/local/water-tank-card/water-tank-card.js`
     * **Type de ressource :** `JavaScript Module`

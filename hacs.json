@@ -1,7 +1,7 @@
 {
   "name": "Nexus Cuve",
   "render_readme": true,
-  "filename": "dist/water-tank-card.js",
+  "filename": "water-tank-card.js",
   "hide_default_version": false,
   "content_in_root": false
 }

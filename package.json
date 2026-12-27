@@ -1,10 +1,10 @@
 {
   "name": "water-tank-card",
-  "version": "1.0.0",
+  "version": "1.1.3",
   "description": "Une carte Home Assistant moderne et animée pour surveiller le niveau, le volume et les statistiques d'une cuve de récupération d'eau.",
-  "main": "water-tank-card.js",
+  "main": "dist/water-tank-card.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "esbuild src/card.js --bundle --format=esm --legal-comments=inline --charset=utf8 --outfile=dist/water-tank-card.js"
   },
   "repository": {
     "type": "git",
@@ -25,5 +25,8 @@
   },
   "homepage": "https://github.com/xez7082/water-tank-card#readme",
   "dependencies": {},
-  "devDependencies": {}
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "lit": "^3.0.0"
+  }
 }
