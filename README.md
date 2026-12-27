@@ -87,6 +87,12 @@ tank_level_entity: sensor.cuve_niveau_pourcentage
 | `depth_entity` | Non | Profondeur, en cm |
 | `sensor_state_entity` | Non | État du capteur |
 | `alert_entity` | Non | Alerte : la carte passe en rouge quand elle est active |
+| `temperature_entities` | Non | Liste d'autres températures à afficher |
+| `switch_entities` | Non | Liste de prises et de lumières à commander |
+| `cover_entities` | Non | Liste de stores et de volets à commander |
+| `camera_entities` | Non | Liste de caméras, affichées avec le bouton Caméras |
+
+Les cases des options non réglées ne s'affichent pas. Sur une carte étroite, les mesures passent sous la cuve.
 
 ## 📄 Licence
 

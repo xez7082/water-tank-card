@@ -20,7 +20,20 @@ const SCHEMA_OPTIONS = [
   { name: "alert_entity", selector: { entity: { domain: ["binary_sensor", "input_boolean"] } } }
 ];
 
+const plusieurs = (name, domain) => ({ name, selector: { entity: { multiple: true, domain } } });
+
+const SCHEMA_APPAREILS = [
+  plusieurs("temperature_entities", ["sensor"]),
+  plusieurs("switch_entities", ["switch", "light", "input_boolean"]),
+  plusieurs("cover_entities", ["cover"]),
+  plusieurs("camera_entities", ["camera"])
+];
+
 const LIBELLES = {
+  temperature_entities: "Autres températures",
+  switch_entities: "Prises et lumières",
+  cover_entities: "Stores et volets",
+  camera_entities: "Caméras",
   tank_level_entity: "Niveau de la cuve, en %",
   capacity: "Capacité de la cuve, en litres",
   title: "Titre",
@@ -39,7 +52,7 @@ const AIDES = {
   tank_volume_entity: "Laissez vide : la carte calcule le volume avec le niveau et la capacité."
 };
 
-const DEFAUTS = { title: "Cuves IBC", subtitle: "Surveillance", capacity: 2000 };
+const DEFAUTS = { title: "Ma cuve", subtitle: "Surveillance", capacity: 2000 };
 
 export class WaterTankEditor extends LitElement {
   static get properties() {
@@ -93,6 +106,11 @@ export class WaterTankEditor extends LitElement {
           <p>Facultatif : laissez vide ce que vous n'avez pas.</p>
           ${this._formulaire(SCHEMA_OPTIONS)}
         </section>
+        <section>
+          <h3>Appareils autour de la cuve</h3>
+          <p>Facultatif : rien ne s'affiche si vous ne choisissez rien.</p>
+          ${this._formulaire(SCHEMA_APPAREILS)}
+        </section>
       </div>`;
   }
 
@@ -101,7 +119,7 @@ export class WaterTankEditor extends LitElement {
     const config = { ...this._config, ...ev.detail.value };
     // On n'écrit ni les champs vides, ni les valeurs par défaut jamais modifiées.
     for (const cle of Object.keys(config)) {
-      const vide = config[cle] === "" || config[cle] === undefined || config[cle] === null;
+      const vide = config[cle] === "" || config[cle] === undefined || config[cle] === null || (Array.isArray(config[cle]) && !config[cle].length);
       const defaut = config[cle] === DEFAUTS[cle] && !(cle in this._config);
       if (vide || defaut) delete config[cle];
     }

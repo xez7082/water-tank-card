@@ -14,7 +14,8 @@ export const cardStyles = css`
     --purple: #8b5cf6;
     
     display: block;
-    width: 100%; /* Force l'hôte à occuper 100% */
+    width: 100%;
+    container-type: inline-size;
   }
 
   /* ==========================================================================
@@ -48,7 +49,7 @@ export const cardStyles = css`
   /* Structure de Grille Principale rééquilibrée à 50% / 50% pour remplir l'espace */
   .water-tank-dashboard {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 32px;
     min-height: 500px;
     align-items: center;
@@ -67,6 +68,8 @@ export const cardStyles = css`
     width: 100%;
     height: 100%;
     gap: 16px;
+    box-sizing: border-box;
+    padding-left: 52px;
   }
 
   /* Suppression de la largeur fixe (300px) -> Prend toute la place allouée */
@@ -85,16 +88,16 @@ export const cardStyles = css`
      ========================================================================== */
   .tank-scale {
     position: absolute;
-    left: -15px;          /* Ajustement de la distance gauche */
-    top: 25px;            /* Aligné avec le début de la zone transparente */
-    bottom: 25px;         /* Aligné avec le fond de la cuve */
-    width: 30px;
+    left: -52px;
+    top: 0;
+    bottom: 0;
+    width: 40px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     align-items: flex-end;
-    color: rgba(255, 255, 255, 0.4);
-    font-size: 12px;
+    color: #c3d0e0;
+    font-size: 14px;
     font-weight: 600;
     z-index: 15;          /* Passe au-dessus des reflets */
     pointer-events: none;
@@ -306,9 +309,9 @@ export const cardStyles = css`
   }
 
   .tank-volume {
-    font-size: 18px;
-    font-weight: 500;
-    color: rgba(255, 255, 255, 0.85);
+    font-size: 22px;
+    font-weight: 600;
+    color: #fff;
     margin-top: 4px;
     text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
   }
@@ -319,7 +322,8 @@ export const cardStyles = css`
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 13px;
+    font-size: 16px;
+    gap: 12px;
     padding: 0 4px;
   }
 
@@ -330,174 +334,88 @@ export const cardStyles = css`
   }
 
   .tank-capacity {
-    color: rgba(255, 255, 255, 0.45);
+    color: #c3d0e0;
   }
 
   /* ==========================================================================
-     PANNEAU DE STATISTIQUES (Prend 100% de sa colonne disponible)
+     MESURES ET COMMANDES
      ========================================================================== */
-  .stats-panel {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    width: 100%;
-  }
+  .stats-panel { display: flex; flex-direction: column; gap: 16px; width: 100%; min-width: 0; }
+  .stats-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+  .stats-title { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .stats-title ha-icon { color: var(--blue); --mdc-icon-size: 32px; filter: drop-shadow(0 0 8px var(--blue)); }
+  .stats-title h2 { margin: 0; color: #fff; font-size: 22px; line-height: 1.25; font-weight: 600; }
+  .stats-title span { font-size: 16px; color: #c3d0e0; }
 
-  .stats-header {
-    margin-bottom: 4px;
-  }
-
-  .stats-title {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .stats-title ha-icon {
-    color: var(--blue);
-    --mdc-icon-size: 30px;
-    filter: drop-shadow(0 0 8px var(--blue));
-  }
-
-  .stats-title h2 {
-    margin: 0;
-    color: #ffffff;
-    font-size: 22px;
-    font-weight: 600;
-    letter-spacing: -0.5px;
-  }
-
-  .stats-title span {
-    font-size: 13px;
-    color: rgba(255, 255, 255, 0.45);
-  }
-
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px; }
   .stat-card {
-    position: relative;
-    display: flex;
-    align-items: center;
-    padding: 14px 16px;
-    border-radius: 20px;
-    background: rgba(10, 20, 40, 0.35);
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
-    overflow: hidden;
-    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-    width: 100%;
-    box-sizing: border-box;
+    display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 20px; min-width: 0;
+    background: rgba(10, 20, 40, 0.6); border: 1px solid rgba(255, 255, 255, 0.12); box-sizing: border-box;
   }
-
-  .stat-card:hover {
-    transform: translateX(4px);
-    border-color: rgba(255, 255, 255, 0.12);
-    box-shadow: 0 8px 25px rgba(0, 200, 255, 0.15);
-    box-shadow: 0 8px 25px color-mix(in srgb, var(--card-color) 25%, transparent);
-  }
-
   .stat-icon {
-    width: 46px;
-    height: 46px;
-    border-radius: 14px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(255, 255, 255, 0.05);
-    background: color-mix(in srgb, var(--card-color) 15%, transparent);
-    color: var(--card-color);
-    border: 1px solid color-mix(in srgb, var(--card-color) 20%, transparent);
-    box-shadow: 0 0 15px color-mix(in srgb, var(--card-color) 20%, transparent);
-    margin-right: 12px;
-    flex-shrink: 0;
+    width: 48px; height: 48px; border-radius: 14px; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+    color: var(--card-color); background: rgba(255, 255, 255, 0.06);
+    background: color-mix(in srgb, var(--card-color) 18%, transparent);
   }
+  .stat-icon ha-icon { --mdc-icon-size: 26px; }
+  .stat-content { min-width: 0; }
+  .stat-label { color: #c3d0e0; font-size: 15px; line-height: 1.25; }
+  .stat-value { color: #fff; font-size: 24px; font-weight: 700; line-height: 1.3; }
 
-  .stat-icon ha-icon {
-    --mdc-icon-size: 24px;
-  }
+  .bloc { display: flex; flex-direction: column; gap: 10px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+  .bloc h3 { margin: 0; font-size: 16px; font-weight: 600; color: #c3d0e0; }
+  .temperatures { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); gap: 10px; }
+  .temperature { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.06); min-width: 0; }
+  .temperature span { font-size: 15px; color: #c3d0e0; overflow-wrap: anywhere; }
+  .temperature strong { font-size: 20px; color: #ffb56b; }
 
-  .stat-content {
-    flex: 1;
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: center;
-    z-index: 2;
-  }
+  .commande { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.06); }
+  .commande > ha-icon { color: #b9a5ff; --mdc-icon-size: 24px; }
+  .commande-nom { flex: 1 1 120px; font-size: 16px; color: #fff; overflow-wrap: anywhere; }
+  .fleches { display: flex; gap: 8px; }
 
-  .stat-label {
-    color: rgba(255, 255, 255, 0.5);
-    font-size: 13px;
-    font-weight: 500;
-    grid-column: 1;
+  .bouton {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; min-width: 48px; padding: 0 18px;
+    border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.35); background: rgba(255, 255, 255, 0.08);
+    color: #fff; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer;
   }
+  .bouton.carre { padding: 0; }
+  .bouton.actif { border-color: #34d399; background: rgba(52, 211, 153, 0.25); }
+  .bouton:disabled { opacity: 0.6; cursor: default; }
+  .bouton:focus-visible, .camera:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  .bouton ha-icon { --mdc-icon-size: 24px; }
 
-  .stat-value {
-    color: #ffffff;
-    font-size: 22px;
-    font-weight: 700;
-    grid-column: 1;
-    margin-top: 1px;
+  .cameras { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 10px; }
+  .camera {
+    position: relative; aspect-ratio: 16 / 10; padding: 0; overflow: hidden; cursor: pointer; font: inherit;
+    border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(0, 0, 0, 0.5);
   }
-
-  .stat-sub {
-    color: rgba(255, 255, 255, 0.4);
-    font-size: 12px;
-    grid-column: 2;
-    text-align: right;
-    align-self: end;
-    font-weight: 500;
-    margin-bottom: 2px;
-  }
+  .camera ha-camera-stream, .camera img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+  .camera-vide { font-size: 15px; color: #c3d0e0; }
+  .camera-nom { position: absolute; left: 0; right: 0; bottom: 0; padding: 6px 10px; font-size: 15px; text-align: left; color: #fff; background: rgba(0, 0, 0, 0.7); }
 
   /* ==========================================================================
-     SECTION INTERNE DU BANDEAU BAS TECHNIQUE
+     BANDEAU DU BAS
      ========================================================================== */
   .tank-technical-footer {
-    background: rgba(255, 255, 255, 0.02);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border-top: 1px solid rgba(255, 255, 255, 0.06);
-    border-bottom-left-radius: var(--ha-card-border-radius, 32px);
-    border-bottom-right-radius: var(--ha-card-border-radius, 32px);
-    margin: 24px -24px -24px -24px;
-    width: calc(100% + 48px);
-    box-sizing: border-box;
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 24px; padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12); font-size: 16px; color: #c3d0e0;
   }
+  .tank-technical-footer strong { color: #fff; }
+  .tank-technical-footer ha-icon { --mdc-icon-size: 20px; vertical-align: middle; margin-right: 4px; }
 
   /* ==========================================================================
-     RESPONSIVE (Bascule sur une seule colonne sur smartphone)
-     ========================================================================= */
-  @media (max-width: 768px) {
-    ha-card {
-      padding: 16px;
-    }
+     CARTE ÉTROITE : la mise en page suit la largeur de la carte, pas celle de l'écran
+     ========================================================================== */
+  @container (max-width: 640px) {
+    ha-card { padding: 16px; border-radius: var(--ha-card-border-radius, 24px); }
+    .water-tank-dashboard { grid-template-columns: minmax(0, 1fr); gap: 24px; min-height: 0; }
+    .tank-container { max-width: none; height: 320px; }
+    .tank-footer { max-width: none; }
+    .tank-percent { font-size: 48px; }
+  }
 
-    .tank-technical-footer {
-      margin: 16px -16px -16px -16px;
-      width: calc(100% + 32px);
-    }
-    
-    .water-tank-dashboard {
-      grid-template-columns: 1fr;
-      gap: 32px;
-      min-height: auto;
-    }
-
-    .tank-container {
-      max-width: 280px;
-      height: 400px;
-    }
-
-    .tank-scale {
-      left: -40px;
-      font-size: 12px;
-    }
-
-    .tank-percent {
-      font-size: 46px;
-    }
-
-    .stat-card:hover {
-      transform: none;
-    }
+  @media (prefers-reduced-motion: reduce) {
+    .wave, .bubble { animation: none; }
   }
 `;

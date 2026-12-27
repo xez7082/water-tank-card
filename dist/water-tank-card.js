@@ -594,7 +594,8 @@ var cardStyles = i`
     --purple: #8b5cf6;
     
     display: block;
-    width: 100%; /* Force l'hôte à occuper 100% */
+    width: 100%;
+    container-type: inline-size;
   }
 
   /* ==========================================================================
@@ -628,7 +629,7 @@ var cardStyles = i`
   /* Structure de Grille Principale rééquilibrée à 50% / 50% pour remplir l'espace */
   .water-tank-dashboard {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 32px;
     min-height: 500px;
     align-items: center;
@@ -647,6 +648,8 @@ var cardStyles = i`
     width: 100%;
     height: 100%;
     gap: 16px;
+    box-sizing: border-box;
+    padding-left: 52px;
   }
 
   /* Suppression de la largeur fixe (300px) -> Prend toute la place allouée */
@@ -665,16 +668,16 @@ var cardStyles = i`
      ========================================================================== */
   .tank-scale {
     position: absolute;
-    left: -15px;          /* Ajustement de la distance gauche */
-    top: 25px;            /* Aligné avec le début de la zone transparente */
-    bottom: 25px;         /* Aligné avec le fond de la cuve */
-    width: 30px;
+    left: -52px;
+    top: 0;
+    bottom: 0;
+    width: 40px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     align-items: flex-end;
-    color: rgba(255, 255, 255, 0.4);
-    font-size: 12px;
+    color: #c3d0e0;
+    font-size: 14px;
     font-weight: 600;
     z-index: 15;          /* Passe au-dessus des reflets */
     pointer-events: none;
@@ -886,9 +889,9 @@ var cardStyles = i`
   }
 
   .tank-volume {
-    font-size: 18px;
-    font-weight: 500;
-    color: rgba(255, 255, 255, 0.85);
+    font-size: 22px;
+    font-weight: 600;
+    color: #fff;
     margin-top: 4px;
     text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
   }
@@ -899,7 +902,8 @@ var cardStyles = i`
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 13px;
+    font-size: 16px;
+    gap: 12px;
     padding: 0 4px;
   }
 
@@ -910,175 +914,89 @@ var cardStyles = i`
   }
 
   .tank-capacity {
-    color: rgba(255, 255, 255, 0.45);
+    color: #c3d0e0;
   }
 
   /* ==========================================================================
-     PANNEAU DE STATISTIQUES (Prend 100% de sa colonne disponible)
+     MESURES ET COMMANDES
      ========================================================================== */
-  .stats-panel {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    width: 100%;
-  }
+  .stats-panel { display: flex; flex-direction: column; gap: 16px; width: 100%; min-width: 0; }
+  .stats-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+  .stats-title { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .stats-title ha-icon { color: var(--blue); --mdc-icon-size: 32px; filter: drop-shadow(0 0 8px var(--blue)); }
+  .stats-title h2 { margin: 0; color: #fff; font-size: 22px; line-height: 1.25; font-weight: 600; }
+  .stats-title span { font-size: 16px; color: #c3d0e0; }
 
-  .stats-header {
-    margin-bottom: 4px;
-  }
-
-  .stats-title {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .stats-title ha-icon {
-    color: var(--blue);
-    --mdc-icon-size: 30px;
-    filter: drop-shadow(0 0 8px var(--blue));
-  }
-
-  .stats-title h2 {
-    margin: 0;
-    color: #ffffff;
-    font-size: 22px;
-    font-weight: 600;
-    letter-spacing: -0.5px;
-  }
-
-  .stats-title span {
-    font-size: 13px;
-    color: rgba(255, 255, 255, 0.45);
-  }
-
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px; }
   .stat-card {
-    position: relative;
-    display: flex;
-    align-items: center;
-    padding: 14px 16px;
-    border-radius: 20px;
-    background: rgba(10, 20, 40, 0.35);
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
-    overflow: hidden;
-    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-    width: 100%;
-    box-sizing: border-box;
+    display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 20px; min-width: 0;
+    background: rgba(10, 20, 40, 0.6); border: 1px solid rgba(255, 255, 255, 0.12); box-sizing: border-box;
   }
-
-  .stat-card:hover {
-    transform: translateX(4px);
-    border-color: rgba(255, 255, 255, 0.12);
-    box-shadow: 0 8px 25px rgba(0, 200, 255, 0.15);
-    box-shadow: 0 8px 25px color-mix(in srgb, var(--card-color) 25%, transparent);
-  }
-
   .stat-icon {
-    width: 46px;
-    height: 46px;
-    border-radius: 14px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(255, 255, 255, 0.05);
-    background: color-mix(in srgb, var(--card-color) 15%, transparent);
-    color: var(--card-color);
-    border: 1px solid color-mix(in srgb, var(--card-color) 20%, transparent);
-    box-shadow: 0 0 15px color-mix(in srgb, var(--card-color) 20%, transparent);
-    margin-right: 12px;
-    flex-shrink: 0;
+    width: 48px; height: 48px; border-radius: 14px; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+    color: var(--card-color); background: rgba(255, 255, 255, 0.06);
+    background: color-mix(in srgb, var(--card-color) 18%, transparent);
   }
+  .stat-icon ha-icon { --mdc-icon-size: 26px; }
+  .stat-content { min-width: 0; }
+  .stat-label { color: #c3d0e0; font-size: 15px; line-height: 1.25; }
+  .stat-value { color: #fff; font-size: 24px; font-weight: 700; line-height: 1.3; }
 
-  .stat-icon ha-icon {
-    --mdc-icon-size: 24px;
-  }
+  .bloc { display: flex; flex-direction: column; gap: 10px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+  .bloc h3 { margin: 0; font-size: 16px; font-weight: 600; color: #c3d0e0; }
+  .temperatures { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); gap: 10px; }
+  .temperature { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.06); min-width: 0; }
+  .temperature span { font-size: 15px; color: #c3d0e0; overflow-wrap: anywhere; }
+  .temperature strong { font-size: 20px; color: #ffb56b; }
 
-  .stat-content {
-    flex: 1;
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: center;
-    z-index: 2;
-  }
+  .commande { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.06); }
+  .commande > ha-icon { color: #b9a5ff; --mdc-icon-size: 24px; }
+  .commande-nom { flex: 1 1 120px; font-size: 16px; color: #fff; overflow-wrap: anywhere; }
+  .fleches { display: flex; gap: 8px; }
 
-  .stat-label {
-    color: rgba(255, 255, 255, 0.5);
-    font-size: 13px;
-    font-weight: 500;
-    grid-column: 1;
+  .bouton {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; min-width: 48px; padding: 0 18px;
+    border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.35); background: rgba(255, 255, 255, 0.08);
+    color: #fff; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer;
   }
+  .bouton.carre { padding: 0; }
+  .bouton.actif { border-color: #34d399; background: rgba(52, 211, 153, 0.25); }
+  .bouton:disabled { opacity: 0.6; cursor: default; }
+  .bouton:focus-visible, .camera:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  .bouton ha-icon { --mdc-icon-size: 24px; }
 
-  .stat-value {
-    color: #ffffff;
-    font-size: 22px;
-    font-weight: 700;
-    grid-column: 1;
-    margin-top: 1px;
+  .cameras { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 10px; }
+  .camera {
+    position: relative; aspect-ratio: 16 / 10; padding: 0; overflow: hidden; cursor: pointer; font: inherit;
+    border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(0, 0, 0, 0.5);
   }
-
-  .stat-sub {
-    color: rgba(255, 255, 255, 0.4);
-    font-size: 12px;
-    grid-column: 2;
-    text-align: right;
-    align-self: end;
-    font-weight: 500;
-    margin-bottom: 2px;
-  }
+  .camera ha-camera-stream, .camera img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+  .camera-vide { font-size: 15px; color: #c3d0e0; }
+  .camera-nom { position: absolute; left: 0; right: 0; bottom: 0; padding: 6px 10px; font-size: 15px; text-align: left; color: #fff; background: rgba(0, 0, 0, 0.7); }
 
   /* ==========================================================================
-     SECTION INTERNE DU BANDEAU BAS TECHNIQUE
+     BANDEAU DU BAS
      ========================================================================== */
   .tank-technical-footer {
-    background: rgba(255, 255, 255, 0.02);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border-top: 1px solid rgba(255, 255, 255, 0.06);
-    border-bottom-left-radius: var(--ha-card-border-radius, 32px);
-    border-bottom-right-radius: var(--ha-card-border-radius, 32px);
-    margin: 24px -24px -24px -24px;
-    width: calc(100% + 48px);
-    box-sizing: border-box;
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 24px; padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12); font-size: 16px; color: #c3d0e0;
   }
+  .tank-technical-footer strong { color: #fff; }
+  .tank-technical-footer ha-icon { --mdc-icon-size: 20px; vertical-align: middle; margin-right: 4px; }
 
   /* ==========================================================================
-     RESPONSIVE (Bascule sur une seule colonne sur smartphone)
-     ========================================================================= */
-  @media (max-width: 768px) {
-    ha-card {
-      padding: 16px;
-    }
+     CARTE ÉTROITE : la mise en page suit la largeur de la carte, pas celle de l'écran
+     ========================================================================== */
+  @container (max-width: 640px) {
+    ha-card { padding: 16px; border-radius: var(--ha-card-border-radius, 24px); }
+    .water-tank-dashboard { grid-template-columns: minmax(0, 1fr); gap: 24px; min-height: 0; }
+    .tank-container { max-width: none; height: 320px; }
+    .tank-footer { max-width: none; }
+    .tank-percent { font-size: 48px; }
+  }
 
-    .tank-technical-footer {
-      margin: 16px -16px -16px -16px;
-      width: calc(100% + 32px);
-    }
-    
-    .water-tank-dashboard {
-      grid-template-columns: 1fr;
-      gap: 32px;
-      min-height: auto;
-    }
-
-    .tank-container {
-      max-width: 280px;
-      height: 400px;
-    }
-
-    .tank-scale {
-      left: -40px;
-      font-size: 12px;
-    }
-
-    .tank-percent {
-      font-size: 46px;
-    }
-
-    .stat-card:hover {
-      transform: none;
-    }
+  @media (prefers-reduced-motion: reduce) {
+    .wave, .bubble { animation: none; }
   }
 `;
 
@@ -1099,7 +1017,18 @@ var SCHEMA_OPTIONS = [
   { name: "sensor_state_entity", selector: { entity: {} } },
   { name: "alert_entity", selector: { entity: { domain: ["binary_sensor", "input_boolean"] } } }
 ];
+var plusieurs = (name, domain) => ({ name, selector: { entity: { multiple: true, domain } } });
+var SCHEMA_APPAREILS = [
+  plusieurs("temperature_entities", ["sensor"]),
+  plusieurs("switch_entities", ["switch", "light", "input_boolean"]),
+  plusieurs("cover_entities", ["cover"]),
+  plusieurs("camera_entities", ["camera"])
+];
 var LIBELLES = {
+  temperature_entities: "Autres températures",
+  switch_entities: "Prises et lumières",
+  cover_entities: "Stores et volets",
+  camera_entities: "Caméras",
   tank_level_entity: "Niveau de la cuve, en %",
   capacity: "Capacité de la cuve, en litres",
   title: "Titre",
@@ -1116,7 +1045,7 @@ var AIDES = {
   tank_level_entity: "Obligatoire : un capteur de 0 à 100.",
   tank_volume_entity: "Laissez vide : la carte calcule le volume avec le niveau et la capacité."
 };
-var DEFAUTS = { title: "Cuves IBC", subtitle: "Surveillance", capacity: 2e3 };
+var DEFAUTS = { title: "Ma cuve", subtitle: "Surveillance", capacity: 2e3 };
 var WaterTankEditor = class extends i4 {
   constructor() {
     super(...arguments);
@@ -1164,13 +1093,18 @@ var WaterTankEditor = class extends i4 {
           <p>Facultatif : laissez vide ce que vous n'avez pas.</p>
           ${this._formulaire(SCHEMA_OPTIONS)}
         </section>
+        <section>
+          <h3>Appareils autour de la cuve</h3>
+          <p>Facultatif : rien ne s'affiche si vous ne choisissez rien.</p>
+          ${this._formulaire(SCHEMA_APPAREILS)}
+        </section>
       </div>`;
   }
   _change(ev) {
     ev.stopPropagation();
     const config = { ...this._config, ...ev.detail.value };
     for (const cle of Object.keys(config)) {
-      const vide = config[cle] === "" || config[cle] === void 0 || config[cle] === null;
+      const vide = config[cle] === "" || config[cle] === void 0 || config[cle] === null || Array.isArray(config[cle]) && !config[cle].length;
       const defaut = config[cle] === DEFAUTS[cle] && !(cle in this._config);
       if (vide || defaut) delete config[cle];
     }
@@ -1201,22 +1135,6 @@ var WaterTankCard = class extends i4 {
     return {
       hass: {},
       config: {},
-      _level: { type: Number, state: true },
-      _volume: { type: Number, state: true },
-      _inflow: { type: String, state: true },
-      _rain: { type: String, state: true },
-      _temp: { type: String, state: true },
-      _depth: { type: String, state: true },
-      _sensorState: { type: String, state: true },
-      _alert: { type: Boolean, state: true },
-      // États pour les entités secondaires
-      _tempCabane: { type: String, state: true },
-      _tempMinAnnuelle: { type: String, state: true },
-      _tempMaxAnnuelle: { type: String, state: true },
-      _priseBeemState: { type: String, state: true },
-      _storeTerrasseState: { type: String, state: true },
-      _storeTerrassePos: { type: Number, state: true },
-      // État de basculement pour l'affichage Caméras / Stats
       _showCameras: { type: Boolean, state: true }
     };
   }
@@ -1224,18 +1142,7 @@ var WaterTankCard = class extends i4 {
     super();
     this._level = 0;
     this._volume = 0;
-    this._inflow = "--";
-    this._rain = "--";
-    this._temp = "--";
-    this._depth = "--";
-    this._sensorState = "--";
     this._alert = false;
-    this._tempCabane = "--";
-    this._tempMinAnnuelle = "--";
-    this._tempMaxAnnuelle = "--";
-    this._priseBeemState = "off";
-    this._storeTerrasseState = "closed";
-    this._storeTerrassePos = 0;
     this._showCameras = false;
     this._bubbles = Array.from({ length: 15 }, () => ({
       left: Math.random() * 100,
@@ -1249,42 +1156,22 @@ var WaterTankCard = class extends i4 {
       throw new Error("Choisissez le capteur de niveau de la cuve (tank_level_entity).");
     }
     this.config = {
-      title: "Cuves IBC",
+      title: "Ma cuve",
       subtitle: "Surveillance",
       capacity: 2e3,
       ...config
     };
   }
   set hass(hass) {
+    const ancien = this._hass;
     this._hass = hass;
     if (!hass || !this.config) return;
-    const levelState = hass.states[this.config.tank_level_entity];
-    this._level = levelState && !isNaN(parseFloat(levelState.state)) ? parseFloat(levelState.state) : 0;
-    if (this.config.tank_volume_entity && hass.states[this.config.tank_volume_entity]) {
-      this._volume = parseFloat(hass.states[this.config.tank_volume_entity].state) || 0;
-    } else {
-      this._volume = Math.round(this._level / 100 * this.config.capacity);
-    }
-    this._inflow = this.config.inflow_entity && hass.states[this.config.inflow_entity] ? hass.states[this.config.inflow_entity].state : "--";
-    this._rain = this.config.rain_entity && hass.states[this.config.rain_entity] ? hass.states[this.config.rain_entity].state : "--";
-    this._temp = this.config.temp_entity && hass.states[this.config.temp_entity] ? hass.states[this.config.temp_entity].state : "--";
-    this._depth = this.config.depth_entity && hass.states[this.config.depth_entity] ? hass.states[this.config.depth_entity].state : "--";
-    this._sensorState = this.config.sensor_state_entity && hass.states[this.config.sensor_state_entity] ? hass.states[this.config.sensor_state_entity].state : "--";
-    const alertState = this.config.alert_entity && hass.states[this.config.alert_entity];
-    this._alert = alertState ? alertState.state === "on" : false;
-    const tCabane = hass.states["sensor.tdeg_cabane_temperature"];
-    this._tempCabane = tCabane ? `${parseFloat(tCabane.state).toFixed(1)}°C` : "--";
-    const tMin = hass.states["sensor.temperature_minimale_annuelle"];
-    this._tempMinAnnuelle = tMin ? `${parseFloat(tMin.state).toFixed(1)}°C` : "--";
-    const tMax = hass.states["sensor.temperature_maximale_annuelle"];
-    this._tempMaxAnnuelle = tMax ? `${parseFloat(tMax.state).toFixed(1)}°C` : "--";
-    const pBeem = hass.states["switch.prise_beem_maison"];
-    this._priseBeemState = pBeem ? pBeem.state : "off";
-    const sTerrasse = hass.states["cover.store_terrasse"];
-    if (sTerrasse) {
-      this._storeTerrasseState = sTerrasse.state;
-      this._storeTerrassePos = sTerrasse.attributes.current_position ?? 0;
-    }
+    const niveau = parseFloat(hass.states[this.config.tank_level_entity]?.state);
+    this._level = Number.isNaN(niveau) ? 0 : niveau;
+    const volume = parseFloat(hass.states[this.config.tank_volume_entity]?.state);
+    this._volume = Math.round(Number.isNaN(volume) ? this._level / 100 * this.config.capacity : volume);
+    this._alert = hass.states[this.config.alert_entity]?.state === "on";
+    this.requestUpdate("hass", ancien);
   }
   get hass() {
     return this._hass;
@@ -1292,24 +1179,35 @@ var WaterTankCard = class extends i4 {
   getCardSize() {
     return 8;
   }
-  _togglePrise() {
-    this.hass.callService("switch", "toggle", { entity_id: "switch.prise_beem_maison" });
+  // Entités réglées dans une option à choix multiple
+  _liste(option) {
+    const valeur = this.config[option];
+    return (Array.isArray(valeur) ? valeur : valeur ? [valeur] : []).filter(Boolean);
   }
-  _callCover(service) {
-    this.hass.callService("cover", service, { entity_id: "cover.store_terrasse" });
+  _nom(entityId) {
+    return this.hass.states[entityId]?.attributes.friendly_name || entityId;
   }
-  // Basculer l'affichage entre Caméras et Statistiques
+  // Valeur lisible d'une entité : « 12,4 °C », ou « -- » si elle ne répond pas
+  _valeur(entityId, unite = "") {
+    const etat = this.hass.states[entityId];
+    if (!etat || ["unavailable", "unknown", ""].includes(etat.state)) return "--";
+    const nombre = Number(etat.state);
+    if (Number.isNaN(nombre)) return this.hass.formatEntityState?.(etat) || etat.state;
+    const texte = nombre.toLocaleString(this.hass.locale?.language || "fr", { maximumFractionDigits: 1 });
+    return `${texte} ${etat.attributes.unit_of_measurement || unite}`.trim();
+  }
+  _basculer(entityId) {
+    this.hass.callService("homeassistant", "toggle", { entity_id: entityId });
+  }
+  _volet(entityId, service) {
+    this.hass.callService("cover", service, { entity_id: entityId });
+  }
   _toggleCameras() {
     this._showCameras = !this._showCameras;
   }
-  // Ouvrir la boîte de dialogue (Popup) native HA au clic sur une caméra
-  _openCameraPopup(entityId) {
-    const event = new CustomEvent("hass-more-info", {
-      detail: { entityId },
-      bubbles: true,
-      composed: true
-    });
-    this.dispatchEvent(event);
+  // Ouvre la fenêtre d'information de Home Assistant
+  _details(entityId) {
+    this.dispatchEvent(new CustomEvent("hass-more-info", { detail: { entityId }, bubbles: true, composed: true }));
   }
   render() {
     if (!this.hass || !this.config) return b2``;
@@ -1327,8 +1225,8 @@ var WaterTankCard = class extends i4 {
     const level = Math.max(0, Math.min(100, this._level));
     return b2`
       <div class="tank-section">
-        ${this.renderScale(level)}
         <div class="tank-container">
+          ${this.renderScale(level)}
           <div class="tank">
             <div class="water" style="height:${level}%">
               <div class="water-glow"></div>
@@ -1346,7 +1244,7 @@ var WaterTankCard = class extends i4 {
           <div class="tank-status" style="color: ${this._alert ? "#ff5252" : this.getTankStateColor(level)}">
             ${this._alert ? "Alerte Cuve" : this.getTankStateLabel(level)}
           </div>
-          <div class="tank-capacity">Capacité: ${this.config.capacity}L</div>
+          <div class="tank-capacity">Capacité : ${this.config.capacity} L</div>
         </div>
       </div>
     `;
@@ -1368,138 +1266,125 @@ var WaterTankCard = class extends i4 {
   renderBubbles() {
     return b2`${this._bubbles.map((b3) => b2`<span class="bubble" style="left: ${b3.left}%; width: ${b3.size}px; height: ${b3.size}px; animation-delay: ${b3.delay}s; animation-duration: ${b3.duration}s;"></span>`)}`;
   }
-  // Gère l'affichage commutable (En-tête commun + Contenu conditionnel)
   renderRightPanel() {
+    const cameras = this._liste("camera_entities");
+    const voirCameras = this._showCameras && cameras.length > 0;
     return b2`
-      <div class="stats-panel" style="flex: 1; display: flex; flex-direction: column;">
-        
-        <div class="stats-header" style="display: flex; justify-content: space-between; align-items: flex-start; width: 100%; margin-bottom: 10px;">
-          <div class="stats-title" style="display: flex; gap: 10px; align-items: center;">
+      <div class="stats-panel">
+        <div class="stats-header">
+          <div class="stats-title">
             <ha-icon icon="mdi:water"></ha-icon>
             <div>
-              <h2 style="margin: 0; font-size: 1.15rem; font-weight: bold;">${this.config.title}</h2>
-              <span style="font-size: 0.75rem; color: rgba(255,255,255,0.4);">${this.config.subtitle}</span>
+              <h2>${this.config.title}</h2>
+              <span>${this.config.subtitle}</span>
             </div>
           </div>
-          
-          <button @click=${this._toggleCameras} style="display: flex; align-items: center; gap: 6px; background: ${this._showCameras ? "rgba(52, 211, 153, 0.25)" : "rgba(255, 255, 255, 0.05)"}; border: 1px solid ${this._showCameras ? "#34d399" : "rgba(255, 255, 255, 0.1)"}; border-radius: 10px; padding: 5px 12px; color: ${this._showCameras ? "#34d399" : "#fff"}; font-size: 11px; font-weight: bold; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 12px rgba(0,0,0,0.15); margin-top: -2px;">
-            <ha-icon icon="${this._showCameras ? "mdi:view-dashboard-outline" : "mdi:cctv"}" style="--mdc-icon-size: 14px; color: ${this._showCameras ? "#34d399" : "#fff"};"></ha-icon>
-            ${this._showCameras ? "Stats" : "Caméras"}
-          </button>
+          ${cameras.length ? b2`
+            <button class="bouton ${voirCameras ? "actif" : ""}" aria-pressed=${voirCameras} @click=${this._toggleCameras}>
+              <ha-icon icon=${voirCameras ? "mdi:view-dashboard-outline" : "mdi:cctv"}></ha-icon>
+              ${voirCameras ? "Mesures" : "Caméras"}
+            </button>` : ""}
         </div>
-
-        ${this._showCameras ? this.renderCamerasGrid() : this.renderStatsContent()}
-
+        ${voirCameras ? this.renderCameras(cameras) : this.renderMesures()}
       </div>
     `;
   }
-  // CONTENU 1 : LES CAMÉRAS EN DIRECT (Grille 2x2)
-  renderCamerasGrid() {
-    const cams = [
-      { id: "camera.garage_exterieur_profile_1_3", label: "Entrée principale" },
-      { id: "camera.carsport_prof0_name", label: "Carsport" },
-      { id: "camera.entre_terrasse_fluide", label: "Petite terrasse" },
-      { id: "camera.ipc_bo_profile000_mainstream", label: "Grande terrasse" }
-    ];
+  renderCameras(cameras) {
     return b2`
-      <div class="cameras-grid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; flex: 1; min-height: 240px; animation: fadeIn 0.3s ease-in-out;">
-        ${cams.map((cam) => {
-      const stateObj = this.hass.states[cam.id];
+      <div class="cameras">
+        ${cameras.map((id) => {
+      const etat = this.hass.states[id];
+      const image = etat?.attributes.entity_picture;
       return b2`
-            <div @click=${() => this._openCameraPopup(cam.id)} style="position: relative; background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; overflow: hidden; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; aspect-ratio: 16/10;">
-              ${stateObj ? b2`
-                    <ha-camera-stream 
-                      .hass=${this.hass} 
-                      .stateObj=${stateObj} 
-                      style="width: 100%; height: 100%; object-fit: cover;"
-                      controls>
-                    </ha-camera-stream>` : b2`<div style="display: flex; align-items: center; justify-content: center; height: 100%; font-size: 11px; color: rgba(255,255,255,0.3);">Flux indisponible</div>`}
-              <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.8), rgba(0,0,0,0)); padding: 4px 8px; font-size: 10px; font-weight: bold; color: #fff; text-shadow: 1px 1px 2px rgba(0,0,0,0.8);">
-                ${cam.label}
-              </div>
-            </div>
-          `;
+            <button class="camera" aria-label=${this._nom(id)} @click=${() => this._details(id)}>
+              ${!etat || etat.state === "unavailable" ? b2`<span class="camera-vide">Image indisponible</span>` : customElements.get("ha-camera-stream") ? b2`<ha-camera-stream muted .hass=${this.hass} .stateObj=${etat}></ha-camera-stream>` : b2`<img src=${this.hass.hassUrl ? this.hass.hassUrl(image) : image} alt="" />`}
+              <span class="camera-nom">${this._nom(id)}</span>
+            </button>`;
     })}
       </div>
     `;
   }
-  // CONTENU 2 : LES STATISTIQUES STANDARDS ET ACTIONNEURS
-  renderStatsContent() {
+  renderMesures() {
+    const c4 = this.config;
+    const temperatures = this._liste("temperature_entities");
+    const interrupteurs = this._liste("switch_entities");
+    const volets = this._liste("cover_entities");
     return b2`
-      <div style="animation: fadeIn 0.3s ease-in-out;">
-        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;">
-          ${this.renderStatCard("mdi:gauge", "#2ea8ff", "Volume mesuré", `${this._volume} L`, `Niveau: ${Math.round(this._level)}%`)}
-          ${this.renderStatCard("mdi:water-plus", "#5dff7f", "Pluie Directe", this._inflow, this._inflow !== "--" ? "L" : "")}
-          ${this.renderStatCard("mdi:weather-rainy", "#00d2ff", "Précipitations", this._rain, this._rain !== "--" ? "mm" : "")}
-          ${this.renderStatCard("mdi:thermometer", "#ff9f43", "Temp. Extérieure", this._temp, this._temp !== "--" ? "°C" : "")}
-        </div>
-
-        <div class="extra-section" style="margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.06);">
-          <div style="font-size: 11px; color: rgba(255,255,255,0.4); font-weight: bold; text-transform: uppercase; margin-bottom: 6px; letter-spacing: 0.5px;">Suivi Températures</div>
-          <div style="display: flex; gap: 8px; justify-content: space-between;">
-            <div style="flex: 1; background: rgba(255,255,255,0.03); border-radius: 8px; padding: 6px 10px; text-align: center;">
-              <div style="font-size: 10px; color: rgba(255,255,255,0.5);">Cabane</div>
-              <div style="font-size: 13px; font-weight: bold; color: #ff9f43; margin-top: 2px;">${this._tempCabane}</div>
-            </div>
-            <div style="flex: 1; background: rgba(255,255,255,0.03); border-radius: 8px; padding: 6px 10px; text-align: center;">
-              <div style="font-size: 10px; color: rgba(255,255,255,0.5);">Min Annuel</div>
-              <div style="font-size: 13px; font-weight: bold; color: #7dd3fc; margin-top: 2px;">${this._tempMinAnnuelle}</div>
-            </div>
-            <div style="flex: 1; background: rgba(255,255,255,0.03); border-radius: 8px; padding: 6px 10px; text-align: center;">
-              <div style="font-size: 10px; color: rgba(255,255,255,0.5);">Max Annuel</div>
-              <div style="font-size: 13px; font-weight: bold; color: #f87171; margin-top: 2px;">${this._tempMaxAnnuelle}</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="extra-section" style="margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.06);">
-          <div style="font-size: 11px; color: rgba(255,255,255,0.4); font-weight: bold; text-transform: uppercase; margin-bottom: 6px; letter-spacing: 0.5px;">Commandes & Équipements</div>
-          <div style="display: flex; flex-direction: column; gap: 6px;">
-            
-            <div style="display: flex; align-items: center; justify-content: space-between; background: rgba(255,255,255,0.03); padding: 6px 10px; border-radius: 8px;">
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <ha-icon icon="mdi:solar-power-variant" style="color: #a78bfa; --mdc-icon-size: 18px;"></ha-icon>
-                <div style="font-size: 12px; font-weight: 500;">Beem Maison</div>
-              </div>
-              <button @click=${this._togglePrise} style="background: ${this._priseBeemState === "on" ? "rgba(167,139,250,0.25)" : "rgba(255,255,255,0.05)"}; border: 1px solid ${this._priseBeemState === "on" ? "#a78bfa" : "rgba(255,255,255,0.1)"}; border-radius: 6px; padding: 4px 10px; color: #fff; font-size: 11px; font-weight: bold; cursor: pointer; transition: all 0.2s;">
-                ${this._priseBeemState === "on" ? "Allumé" : "Éteint"}
-              </button>
-            </div>
-
-            <div style="display: flex; align-items: center; justify-content: space-between; background: rgba(255,255,255,0.03); padding: 6px 10px; border-radius: 8px;">
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <ha-icon icon="mdi:blinds" style="color: #34d399; --mdc-icon-size: 18px;"></ha-icon>
-                <div style="font-size: 12px; font-weight: 500;">Store Terrasse <span style="color: rgba(255,255,255,0.4); font-size: 11px;">(${this._storeTerrassePos}%)</span></div>
-              </div>
-              <div style="display: flex; gap: 4px;">
-                <button @click=${() => this._callCover("open_cover")} style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 4px; padding: 2px 6px; color: #fff; cursor: pointer;"><ha-icon icon="mdi:arrow-up" style="--mdc-icon-size: 14px;"></ha-icon></button>
-                <button @click=${() => this._callCover("stop_cover")} style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 4px; padding: 2px 6px; color: #fff; cursor: pointer;"><ha-icon icon="mdi:stop" style="--mdc-icon-size: 14px;"></ha-icon></button>
-                <button @click=${() => this._callCover("close_cover")} style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 4px; padding: 2px 6px; color: #fff; cursor: pointer;"><ha-icon icon="mdi:arrow-down" style="--mdc-icon-size: 14px;"></ha-icon></button>
-              </div>
-            </div>
-
-          </div>
-        </div>
+      <div class="stats-grid">
+        ${this.renderStatCard("mdi:gauge", "#2ea8ff", "Volume", `${this._volume} L`)}
+        ${c4.inflow_entity ? this.renderStatCard("mdi:water-plus", "#5dff7f", "Pluie directe", this._valeur(c4.inflow_entity, "L")) : ""}
+        ${c4.rain_entity ? this.renderStatCard("mdi:weather-rainy", "#00d2ff", "Précipitations", this._valeur(c4.rain_entity, "mm")) : ""}
+        ${c4.temp_entity ? this.renderStatCard("mdi:thermometer", "#ff9f43", "Température extérieure", this._valeur(c4.temp_entity, "°C")) : ""}
       </div>
+
+      ${temperatures.length ? b2`
+        <div class="bloc">
+          <h3>Températures</h3>
+          <div class="temperatures">
+            ${temperatures.map((id) => b2`
+              <div class="temperature"><span>${this._nom(id)}</span><strong>${this._valeur(id, "°C")}</strong></div>`)}
+          </div>
+        </div>` : ""}
+
+      ${interrupteurs.length || volets.length ? b2`
+        <div class="bloc">
+          <h3>Commandes</h3>
+          ${interrupteurs.map((id) => this.renderInterrupteur(id))}
+          ${volets.map((id) => this.renderVolet(id))}
+        </div>` : ""}
     `;
   }
-  renderStatCard(icon, color, title, value, sub) {
+  renderInterrupteur(id) {
+    const etat = this.hass.states[id]?.state;
+    const absent = !etat || etat === "unavailable";
+    const allume = etat === "on";
+    return b2`
+      <div class="commande">
+        <ha-icon icon="mdi:power"></ha-icon>
+        <span class="commande-nom">${this._nom(id)}</span>
+        <button class="bouton ${allume ? "actif" : ""}" ?disabled=${absent} aria-pressed=${allume}
+          aria-label=${`${this._nom(id)} : ${allume ? "allumé" : "éteint"}`} @click=${() => this._basculer(id)}>
+          ${absent ? "Indisponible" : allume ? "Allumé" : "Éteint"}
+        </button>
+      </div>`;
+  }
+  renderVolet(id) {
+    const etat = this.hass.states[id];
+    const absent = !etat || etat.state === "unavailable";
+    const position = etat?.attributes.current_position;
+    const bouton = (service, icone, texte) => b2`
+      <button class="bouton carre" ?disabled=${absent} aria-label=${`${texte} ${this._nom(id)}`} @click=${() => this._volet(id, service)}>
+        <ha-icon icon=${icone}></ha-icon>
+      </button>`;
+    return b2`
+      <div class="commande">
+        <ha-icon icon="mdi:blinds"></ha-icon>
+        <span class="commande-nom">${this._nom(id)}${position === void 0 ? "" : ` (${position} %)`}</span>
+        <span class="fleches">
+          ${bouton("open_cover", "mdi:arrow-up", "Ouvrir")}
+          ${bouton("stop_cover", "mdi:stop", "Arrêter")}
+          ${bouton("close_cover", "mdi:arrow-down", "Fermer")}
+        </span>
+      </div>`;
+  }
+  renderStatCard(icon, color, title, value) {
     return b2`
       <div class="stat-card" style="--card-color: ${color}">
         <div class="stat-icon"><ha-icon .icon=${icon}></ha-icon></div>
         <div class="stat-content">
           <div class="stat-label">${title}</div>
           <div class="stat-value">${value}</div>
-          <div class="stat-sub">${sub}</div>
         </div>
       </div>
     `;
   }
   renderTechnicalFooter() {
+    const { depth_entity: profondeur, sensor_state_entity: capteur2 } = this.config;
+    if (!profondeur && !capteur2) return "";
     return b2`
-      <div class="tank-technical-footer" style="display: flex; justify-content: space-between; padding: 12px 16px; margin-top: 10px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 12px; color: rgba(255,255,255,0.6);">
-        <div><ha-icon icon="mdi:ruler" style="--mdc-icon-size: 16px; vertical-align: middle; margin-right: 4px;"></ha-icon> Profondeur: <strong>${this._depth} cm</strong></div>
-        <div><ha-icon icon="mdi:connection" style="--mdc-icon-size: 16px; vertical-align: middle; margin-right: 4px;"></ha-icon> Capteur: <strong>${this._sensorState}</strong></div>
+      <div class="tank-technical-footer">
+        ${profondeur ? b2`<div><ha-icon icon="mdi:ruler"></ha-icon> Profondeur : <strong>${this._valeur(profondeur, "cm")}</strong></div>` : ""}
+        ${capteur2 ? b2`<div><ha-icon icon="mdi:connection"></ha-icon> Capteur : <strong>${this._valeur(capteur2)}</strong></div>` : ""}
       </div>
     `;
   }
