@@ -28,9 +28,9 @@ Une carte Home Assistant (Lovelace) moderne, animée et hautement personnalisabl
 
 ## 📸 Aperçu de la carte
 
-*(Une fois la carte installée, prenez une capture d'écran, nommez-la `preview.png` et déposez-la à la racine de votre projet GitHub pour qu'elle s'affiche ici).*
+![Nexus Cuve : une cuve remplie à 68 %, avec le volume, la pluie, les températures et les commandes](preview.png)
 
-![Aperçu de la carte](preview.png)
+*Données de démonstration.*
 
 ---
 
