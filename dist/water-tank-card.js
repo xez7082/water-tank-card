@@ -369,7 +369,7 @@ customElements.define("water-tank-card", WaterTankCard);
 window.customCards = window.customCards || [];
 window.customCards.push({
   type: "water-tank-card",
-  name: "Water Tank Dashboard Card",
+  name: "Nexus Cuve",
   preview: true,
   description: "Une carte au design Glassmorphism 3D pour surveiller le niveau d'une cuve d'eau et ses statistiques."
 });
