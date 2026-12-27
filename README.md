@@ -10,9 +10,8 @@
 
 Une carte Home Assistant (Lovelace) moderne, animée et hautement personnalisable pour suivre en temps réel le niveau, le volume et les statistiques de votre cuve de récupération d'eau de pluie ou de votre réservoir.
 
-![Version](https://img.shields.io/github/v/release/xez7082/water-tank-card?style=flat-square)
 ![HACS](https://img.shields.io/badge/HACS-Custom-orange.svg?style=flat-square)
-![Licence](https://img.shields.io/github/license/xez7082/water-tank-card?style=flat-square)
+![Licence](https://img.shields.io/badge/Licence-MIT-green?style=flat-square)
 
 ---
 
