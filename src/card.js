@@ -4,6 +4,20 @@ import { cardStyles } from "./styles.js";
 import "./water-tank-editor.js"; 
 
 class WaterTankCard extends LitElement {
+  // Écran de réglage affiché par Home Assistant
+  static getConfigElement() {
+    return document.createElement("water-tank-editor");
+  }
+
+  // Réglages de départ : le premier capteur de niveau en % qui ressemble à une cuve
+  static getStubConfig(hass) {
+    const etats = Object.values(hass?.states || {}).filter(
+      (s) => s.entity_id.startsWith("sensor.") && s.attributes.unit_of_measurement === "%" && s.attributes.device_class !== "battery"
+    );
+    const cuve = etats.find((s) => /cuve|citerne|niveau.*eau|water.*(level|tank)|tank/i.test(s.entity_id)) || etats[0];
+    return { tank_level_entity: cuve ? cuve.entity_id : "sensor.niveau_cuve", capacity: 2000 };
+  }
+
   static get styles() {
     return cardStyles;
   }
@@ -65,7 +79,7 @@ class WaterTankCard extends LitElement {
 
   setConfig(config) {
     if (!config.tank_level_entity) {
-      throw new Error("L'entité 'tank_level_entity' est requise.");
+      throw new Error("Choisissez le capteur de niveau de la cuve (tank_level_entity).");
     }
     this.config = {
       title: "Cuves IBC",

@@ -58,18 +58,36 @@ Une carte Home Assistant (Lovelace) moderne, animée et hautement personnalisabl
 
 ## 🛠️ Configuration
 
-Grâce à l'éditeur visuel intégré (`water-tank-editor.js`), vous pouvez ajouter et configurer la carte directement depuis l'interface graphique de Home Assistant en cliquant sur **"Ajouter une carte"** puis en cherchant **"Water Tank Monitor Card"**.
+1. Ouvrez un tableau de bord, puis cliquez sur **Modifier** et **Ajouter une carte**.
+2. Cherchez **Nexus Cuve**.
+3. Choisissez le capteur de niveau et la capacité de votre cuve. Le reste est facultatif.
 
-Si vous préférez utiliser le mode **YAML**, voici un exemple de configuration complète :
+### En YAML
 
 ```yaml
 type: custom:water-tank-card
-title: "Cuve Eau Pluviale"
-subtitle: "Jardin & Maison"
+title: "Cuve d'eau de pluie"
+subtitle: "Jardin"
 capacity: 5000
 tank_level_entity: sensor.cuve_niveau_pourcentage
-volume_entity: sensor.cuve_volume_litres
-inflow_entity: sensor.cuve_entree_aujourdhui
-usage_entity: sensor.cuve_consommation_aujourdhui
-remaining_days_entity: sensor.cuve_autonomie_jours
-📋 Options de ConfigurationParamètreTypeStatutPar défautDescriptiontypestringRequiscustom:water-tank-cardIdentifiant technique de la carte.tank_level_entitystringRequis-Entité capteur renvoyant le niveau en % (0 à 100).volume_entitystringRequis-Entité capteur renvoyant le volume actuel en Litres.titlestringOptionnelCuve Eau PluvialeTitre principal affiché en haut de la section statistiques.subtitlestringOptionnelSurveillanceSous-titre affiché juste en dessous du titre principal.capacitynumberOptionnel3000Capacité maximale de votre cuve (affichée dans le pied de cuve).inflow_entitystringOptionnel-Entité mesurant l'apport en eau du jour (ex: pluie récupérée).usage_entitystringOptionnel-Entité mesurant la consommation d'eau de la journée.remaining_days_entitystringOptionnel-Entité estimant le nombre de jours d'autonomie restants.📦 Structure du ProjetLe projet est découpé de manière modulaire en utilisant l'héritage par Mixins de JavaScript pour faciliter la maintenance et garder un code propre :📄 water-tank-card.js : Point d'entrée principal qui importe les styles et combine les différents Mixins pour assembler le tableau de bord final.📄 tank.js (TankMixin) : Gère toute la logique de rendu de la cuve 3D (niveau d'eau, vagues SVG, flux de bulles, curseur physique et le pied de cuve dynamique).📄 stats.js (StatsMixin) : Gère l'affichage des 4 tuiles de statistiques latérales (Niveau, Apport, Consommation, Autonomie) et l'intégration des graphiques dynamiques.📄 styles.js (cardStyles) : Feuille de style globale optimisée avec flous d'arrière-plan (Glassmorphism), lueurs adaptatives via color-mix() et gestion du responsive (Mobiles / Tablettes).📄 water-tank-editor.js : Formulaire d'édition visuel natif utilisé par Home Assistant en mode édition.📄 LicenceCe projet est sous licence MIT. Vous pouvez librement le copier, le modifier et le distribuer.👤 AuteurDéveloppé avec passion par xez7082. N'hésitez pas à ouvrir une Issue ou une Pull Request sur GitHub si vous rencontrez un problème ou si vous souhaitez proposer des améliorations !
+```
+
+### 📋 Options
+
+| Option | Obligatoire | Description |
+|---|---|---|
+| `tank_level_entity` | Oui | Capteur du niveau, de 0 à 100 % |
+| `capacity` | Non | Capacité en litres (2000 par défaut) |
+| `title` | Non | Titre de la carte |
+| `subtitle` | Non | Sous-titre |
+| `tank_volume_entity` | Non | Volume en litres. Sans ce capteur, la carte le calcule |
+| `inflow_entity` | Non | Pluie directe, en litres |
+| `rain_entity` | Non | Précipitations, en mm |
+| `temp_entity` | Non | Température extérieure |
+| `depth_entity` | Non | Profondeur, en cm |
+| `sensor_state_entity` | Non | État du capteur |
+| `alert_entity` | Non | Alerte : la carte passe en rouge quand elle est active |
+
+## 📄 Licence
+
+Projet sous licence MIT, développé par xez7082. Une question ou un bug ? Ouvrez une *issue* ou passez sur le Discord Nexus.

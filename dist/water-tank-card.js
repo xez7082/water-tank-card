@@ -1,3 +1,7 @@
+var __defProp = Object.defineProperty;
+var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "symbol" ? key + "" : key, value);
+
 // ../../banc/wt/node_modules/@lit/reactive-element/css-tag.js
 /**
  * @license
@@ -1079,187 +1083,117 @@ var cardStyles = i`
 `;
 
 // src/water-tank-editor.js
+var capteur = (name) => ({ name, selector: { entity: { domain: ["sensor", "input_number", "number"] } } });
+var SCHEMA_CUVE = [
+  { name: "tank_level_entity", required: true, selector: { entity: { domain: ["sensor", "input_number", "number"] } } },
+  { name: "capacity", required: true, selector: { number: { min: 1, max: 1e6, step: 1, mode: "box", unit_of_measurement: "L" } } },
+  { name: "title", selector: { text: {} } },
+  { name: "subtitle", selector: { text: {} } }
+];
+var SCHEMA_OPTIONS = [
+  capteur("tank_volume_entity"),
+  capteur("inflow_entity"),
+  capteur("rain_entity"),
+  capteur("temp_entity"),
+  capteur("depth_entity"),
+  { name: "sensor_state_entity", selector: { entity: {} } },
+  { name: "alert_entity", selector: { entity: { domain: ["binary_sensor", "input_boolean"] } } }
+];
+var LIBELLES = {
+  tank_level_entity: "Niveau de la cuve, en %",
+  capacity: "Capacité de la cuve, en litres",
+  title: "Titre",
+  subtitle: "Sous-titre",
+  tank_volume_entity: "Volume d'eau, en litres",
+  inflow_entity: "Pluie directe, en litres",
+  rain_entity: "Précipitations, en mm",
+  temp_entity: "Température extérieure",
+  depth_entity: "Profondeur, en cm",
+  sensor_state_entity: "État du capteur",
+  alert_entity: "Alerte de la cuve"
+};
+var AIDES = {
+  tank_level_entity: "Obligatoire : un capteur de 0 à 100.",
+  tank_volume_entity: "Laissez vide : la carte calcule le volume avec le niveau et la capacité."
+};
+var DEFAUTS = { title: "Cuves IBC", subtitle: "Surveillance", capacity: 2e3 };
 var WaterTankEditor = class extends i4 {
-  // Indique à Home Assistant quelles sont les propriétés réactives
-  static get properties() {
-    return {
-      hass: {},
-      _config: {}
-    };
+  constructor() {
+    super(...arguments);
+    __publicField(this, "_libelle", (champ) => LIBELLES[champ.name] || champ.name);
+    __publicField(this, "_aide", (champ) => AIDES[champ.name]);
   }
-  // Isolation et optimisation des styles natifs de l'éditeur
+  static get properties() {
+    return { hass: {}, _config: { state: true } };
+  }
   static get styles() {
     return i`
-      .card-config {
-        display: flex;
-        flex-direction: column;
-        gap: 20px;
-        padding: 8px;
-      }
-      .config-section {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-        padding: 16px;
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        border-radius: 12px;
-        background: rgba(0, 0, 0, 0.15);
-      }
-      .section-title {
-        font-size: 16px;
-        font-weight: bold;
-        color: var(--secondary-text-color, #2ea8ff);
-        margin-bottom: 4px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        padding-bottom: 6px;
-      }
-      ha-textfield {
-        width: 100%;
-      }
-      .select-field {
-        display: flex;
-        flex-direction: column;
-        gap: 4px;
-      }
-      .select-field label {
-        font-size: 13px;
-        color: var(--secondary-text-color, #cbd5e1);
-      }
-      select {
-        width: 100%;
-        padding: 12px;
-        border-radius: 4px;
-        border: 1px solid var(--ha-card-border-color, rgba(255, 255, 255, 0.2));
-        background-color: var(--card-background-color, #1c2538);
-        color: var(--primary-text-color, #ffffff);
-        font-size: 14px;
-        outline: none;
-        cursor: pointer;
-      }
-      select:focus {
-        border-color: var(--primary-color, #2ea8ff);
-      }
+      .reglages { display: flex; flex-direction: column; gap: 24px; font-size: 16px; }
+      h3 { margin: 0 0 12px; font-size: 18px; color: var(--primary-text-color); }
+      p { margin: 0 0 12px; font-size: 14px; color: var(--primary-text-color); }
     `;
   }
-  // Configuration initiale reçue de Home Assistant
-  setConfig(config) {
-    this._config = config;
-  }
-  // Reçoit l'état de la configuration actuelle
-  get config() {
-    return this._config;
-  }
-  // Rendu de l'interface de l'éditeur
-  render() {
-    if (!this.hass || !this._config) {
-      return b2``;
-    }
-    const sensors = Object.keys(this.hass.states).filter(
-      (eid) => eid.startsWith("sensor.") || eid.startsWith("input_number.")
-    ).sort();
-    return b2`
-      <div class="card-config">
-        <div class="config-section">
-          <div class="section-title">Configuration Générale</div>
-          
-          <ha-textfield
-            label="Titre principal (ex: Cuve Eau)"
-            .value="${this._config.title || ""}"
-            .configValue="${"title"}"
-            @input="${this._valueChanged}"
-          ></ha-textfield>
-
-          <ha-textfield
-            label="Sous-titre (ex: Surveillance)"
-            .value="${this._config.subtitle || ""}"
-            .configValue="${"subtitle"}"
-            @input="${this._valueChanged}"
-          ></ha-textfield>
-
-          <ha-textfield
-            label="Capacité maximale de la cuve (en Litres)"
-            type="number"
-            .value="${this._config.capacity || 3e3}"
-            .configValue="${"capacity"}"
-            @input="${this._valueChanged}"
-          ></ha-textfield>
-        </div>
-
-        <div class="config-section">
-          <div class="section-title">Entités du Réservoir</div>
-
-          <div class="select-field">
-            <label>Niveau de la cuve (en %)*</label>
-            <select .value="${this._config.tank_level_entity || ""}" .configValue="${"tank_level_entity"}" @change="${this._valueChanged}">
-              <option value="">-- Choisir une entité --</option>
-              ${sensors.map((eid) => b2`<option value="${eid}">${eid}</option>`)}
-            </select>
-          </div>
-
-          <div class="select-field">
-            <label>Volume d'eau actuel (en Litres)*</label>
-            <select .value="${this._config.tank_volume_entity || ""}" .configValue="${"tank_volume_entity"}" @change="${this._valueChanged}">
-              <option value="">-- Choisir une entité --</option>
-              ${sensors.map((eid) => b2`<option value="${eid}">${eid}</option>`)}
-            </select>
-          </div>
-
-          <div class="select-field">
-            <label>Entrée d'eau aujourd'hui (Optionnel)</label>
-            <select .value="${this._config.inflow_entity || ""}" .configValue="${"inflow_entity"}" @change="${this._valueChanged}">
-              <option value="">-- Choisir une entité --</option>
-              ${sensors.map((eid) => b2`<option value="${eid}">${eid}</option>`)}
-            </select>
-          </div>
-
-          <div class="select-field">
-            <label>Consommation aujourd'hui (Optionnel)</label>
-            <select .value="${this._config.usage_entity || ""}" .configValue="${"usage_entity"}" @change="${this._valueChanged}">
-              <option value="">-- Choisir une entité --</option>
-              ${sensors.map((eid) => b2`<option value="${eid}">${eid}</option>`)}
-            </select>
-          </div>
-
-          <div class="select-field">
-            <label>Autonomie restante en jours (Optionnel)</label>
-            <select .value="${this._config.remaining_days_entity || ""}" .configValue="${"remaining_days_entity"}" @change="${this._valueChanged}">
-              <option value="">-- Choisir une entité --</option>
-              ${sensors.map((eid) => b2`<option value="${eid}">${eid}</option>`)}
-            </select>
-          </div>
-        </div>
-      </div>
-    `;
-  }
-  // Fonction déclenchée à chaque modification de champ
-  _valueChanged(ev) {
-    if (!this._config || !this.hass) return;
-    const target = ev.target;
-    const configValue = target.configValue;
-    let newValue = target.value;
-    if (target.type === "number") {
-      newValue = target.value === "" ? "" : Number(target.value);
-    }
-    if (this._config[configValue] === newValue) return;
-    const newConfig = {
-      ...this._config,
-      [configValue]: newValue
-    };
-    if (newValue === "") {
-      delete newConfig[configValue];
-    }
-    const event = new CustomEvent("config-changed", {
-      detail: { config: newConfig },
-      bubbles: true,
-      composed: true
+  // ha-form est chargé à la demande par Home Assistant : on force son chargement.
+  connectedCallback() {
+    super.connectedCallback();
+    if (customElements.get("ha-form")) return;
+    window.loadCardHelpers?.().then((h3) => h3.createCardElement({ type: "entities", entities: [] })).then((c4) => c4?.constructor?.getConfigElement?.()).catch(() => {
     });
-    this.dispatchEvent(event);
+  }
+  setConfig(config) {
+    this._config = { ...config };
+  }
+  _formulaire(schema) {
+    return b2`
+      <ha-form
+        .hass=${this.hass}
+        .data=${{ ...DEFAUTS, ...this._config }}
+        .schema=${schema}
+        .computeLabel=${this._libelle}
+        .computeHelper=${this._aide}
+        @value-changed=${this._change}
+      ></ha-form>`;
+  }
+  render() {
+    if (!this.hass || !this._config) return b2``;
+    return b2`
+      <div class="reglages">
+        <section><h3>La cuve</h3>${this._formulaire(SCHEMA_CUVE)}</section>
+        <section>
+          <h3>Autres mesures</h3>
+          <p>Facultatif : laissez vide ce que vous n'avez pas.</p>
+          ${this._formulaire(SCHEMA_OPTIONS)}
+        </section>
+      </div>`;
+  }
+  _change(ev) {
+    ev.stopPropagation();
+    const config = { ...this._config, ...ev.detail.value };
+    for (const cle of Object.keys(config)) {
+      const vide = config[cle] === "" || config[cle] === void 0 || config[cle] === null;
+      const defaut = config[cle] === DEFAUTS[cle] && !(cle in this._config);
+      if (vide || defaut) delete config[cle];
+    }
+    this._config = config;
+    this.dispatchEvent(new CustomEvent("config-changed", { detail: { config }, bubbles: true, composed: true }));
   }
 };
 if (!customElements.get("water-tank-editor")) customElements.define("water-tank-editor", WaterTankEditor);
 
 // src/card.js
 var WaterTankCard = class extends i4 {
+  // Écran de réglage affiché par Home Assistant
+  static getConfigElement() {
+    return document.createElement("water-tank-editor");
+  }
+  // Réglages de départ : le premier capteur de niveau en % qui ressemble à une cuve
+  static getStubConfig(hass) {
+    const etats = Object.values(hass?.states || {}).filter(
+      (s4) => s4.entity_id.startsWith("sensor.") && s4.attributes.unit_of_measurement === "%" && s4.attributes.device_class !== "battery"
+    );
+    const cuve = etats.find((s4) => /cuve|citerne|niveau.*eau|water.*(level|tank)|tank/i.test(s4.entity_id)) || etats[0];
+    return { tank_level_entity: cuve ? cuve.entity_id : "sensor.niveau_cuve", capacity: 2e3 };
+  }
   static get styles() {
     return cardStyles;
   }
@@ -1312,7 +1246,7 @@ var WaterTankCard = class extends i4 {
   }
   setConfig(config) {
     if (!config.tank_level_entity) {
-      throw new Error("L'entité 'tank_level_entity' est requise.");
+      throw new Error("Choisissez le capteur de niveau de la cuve (tank_level_entity).");
     }
     this.config = {
       title: "Cuves IBC",
